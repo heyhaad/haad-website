@@ -4,12 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HAAD</title>
-<link rel="preload" as="image" href="assets/grillz-closed.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/garden/conejo-frente-sentado.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=13">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Beau+Rivage&family=Cormorant+Garamond:wght@400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Beau+Rivage&family=Cormorant+Garamond:wght@400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap"></noscript>
+<link rel="stylesheet" href="css/garden.css?v=6">
+<link rel="stylesheet" href="css/cuento.css?v=4">
 <script>
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
     var idScript = document.createElement('script');
@@ -42,137 +40,114 @@
   <main id="stage">
 
     <section id="view-home" class="view active">
-      <div class="grillz-wrap" id="grillzTrigger" role="button" tabindex="0" aria-label="Entrar al universo HAAD">
-        <img class="grillz-img grillz-closed" src="assets/grillz-closed.webp" alt="HAAD grillz" fetchpriority="high">
-        <img class="grillz-img grillz-open" data-src="assets/grillz-open.webp" alt="">
-      </div>
-      <div class="scroll-cue">
-        <span>Haad files await</span>
+      <div class="entry-bg"></div>
+      <div class="entry" id="entry">
+        <img src="assets/garden/conejo-frente-sentado.webp" alt="Conejo morado">
+        <h1>Sigue al conejo</h1>
+        <button class="entry-btn" id="enterBtn" type="button">Entrar al jardín</button>
       </div>
     </section>
 
     <section id="view-world" class="view">
-      <div class="world-field" id="worldField">
-        <button class="sticker" data-view="section-files"
-          style="--x:18%; --y:26%; --mx:22%; --my:12%; --size:150px; --delay:0s; --dur:7.5s; --in-delay:.05s">
-          <img data-src="assets/stickers/haad-files.webp" alt="">
-          <span>Haad Files</span>
-        </button>
-
-        <button class="sticker" data-view="section-art"
-          style="--x:50%; --y:42%; --mx:50%; --my:34%; --size:170px; --delay:1.1s; --dur:8.5s; --in-delay:.15s">
-          <img data-src="assets/stickers/art.webp" alt="">
-          <span>Art</span>
-        </button>
-
-        <button class="sticker" data-view="section-behind"
-          style="--x:82%; --y:22%; --mx:78%; --my:14%; --size:150px; --delay:.6s; --dur:9s; --in-delay:.1s">
-          <img data-src="assets/stickers/behind-the-art.webp" alt="">
-          <span>Behind The Art</span>
-        </button>
-
-        <button class="sticker" data-view="section-diary"
-          style="--x:16%; --y:70%; --mx:20%; --my:56%; --size:120px; --delay:1.8s; --dur:7s; --in-delay:.25s">
-          <img data-src="assets/stickers/diary.webp" alt="">
-          <span>Diary</span>
-        </button>
-
-        <button class="sticker" data-view="section-live"
-          style="--x:46%; --y:80%; --mx:48%; --my:76%; --size:130px; --delay:1.4s; --dur:8s; --in-delay:.2s">
-          <img data-src="assets/stickers/live.webp" alt="">
-          <span>Live</span>
-        </button>
-
-        <button class="sticker" data-view="section-who"
-          style="--x:80%; --y:72%; --mx:76%; --my:78%; --size:150px; --delay:.9s; --dur:9.5s; --in-delay:.3s">
-          <img data-src="assets/stickers/who-is-haad.webp" alt="">
-          <span>Who is Haad?</span>
-        </button>
+      <div class="garden" id="garden">
+        <div class="scene">
+          <img class="bg" src="assets/garden/hongos.jpg" alt="" draggable="false">
+          <div class="spots"></div>
+          <div class="rabbit"><span class="rabbit-shadow"></span><img class="sit back" src="assets/garden/conejo-espalda-sentado.webp" alt="" draggable="false"><img class="jump back" src="assets/garden/conejo-espalda-salto.webp" alt="" draggable="false" style="opacity:0"><img class="sit front" src="assets/garden/conejo-frente-sentado.webp" alt="" draggable="false" style="opacity:0"><img class="jump front" src="assets/garden/conejo-frente-salto.webp" alt="" draggable="false" style="opacity:0"><img class="sit side" src="assets/garden/conejo-lado-sentado.webp" alt="" draggable="false" style="opacity:0"><img class="jump side" src="assets/garden/conejo-lado-salto.webp" alt="" draggable="false" style="opacity:0"></div>
+        </div>
+        <div class="fade"></div>
+        <div class="iris"></div>
+      </div>
+      <div class="libro" id="libro">
+        <div class="libro-vuelo"><iframe id="libroFrame" data-src-libro="poemario.html" title="Donde el amor se desviste — libro virtual" allowtransparency="true"></iframe></div>
+        <button type="button" class="libro-cerrar">&#8592; Cerrar el libro</button>
+      </div>
+      <div class="garden-title" id="gardenTitle" aria-live="polite"></div>
+      <div class="pad">
+        <button type="button" data-k="ArrowUp" aria-label="Avanzar">&#9650;</button>
+        <button type="button" data-k="ArrowLeft" aria-label="Izquierda">&#9664;</button>
+        <button type="button" data-k="ArrowDown" aria-label="Regresar">&#9660;</button>
+        <button type="button" data-k="ArrowRight" aria-label="Derecha">&#9654;</button>
+      </div>
+      <div class="map" id="gardenMap" hidden role="dialog" aria-label="Mapa del mundo de Haad">
+        <button type="button" class="map-close" aria-label="Cerrar el mapa">&#10005;</button>
+        <h2>El mapa del conejo</h2>
+        <div class="map-book">
+          <img class="map-art" data-src="assets/garden/mapa.jpg" alt="">
+          <div class="place place-hongos" data-place="0">
+            <button type="button" class="place-go" aria-label="Ir a El bosque de hongos"></button>
+            <img class="here" data-src="assets/garden/conejo-frente-sentado.webp" alt="Aquí está el conejo">
+            <div class="place-info"><span class="place-name">El bosque de hongos</span><span class="dests"><button type="button" data-view="section-files">Haad Files</button><button type="button" data-view="section-behind">Behind The Art</button><button type="button" data-view="section-diary">Diary</button></span></div>
+          </div>
+          <div class="place place-relojes" data-place="2">
+            <button type="button" class="place-go" aria-label="Ir a El bosque de los relojes"></button>
+            <img class="here" data-src="assets/garden/conejo-frente-sentado.webp" alt="Aquí está el conejo">
+            <div class="place-info"><span class="place-name">El bosque de los relojes</span><span class="dests"><button type="button" data-view="section-live">Live</button><button type="button" data-view="section-who">Who is Haad?</button></span></div>
+          </div>
+          <div class="place place-ajedrez" data-place="1">
+            <button type="button" class="place-go" aria-label="Ir a El jardín de ajedrez"></button>
+            <img class="here" data-src="assets/garden/conejo-frente-sentado.webp" alt="Aquí está el conejo">
+            <div class="place-info"><span class="place-name">El jardín de ajedrez</span><span class="dests"><button type="button" data-view="section-art">Art</button><button type="button" data-view="book">Contacto</button></span></div>
+          </div>
+          <div class="place place-biblioteca" data-place="3">
+            <button type="button" class="place-go" aria-label="Ir a La biblioteca secreta"></button>
+            <img class="here" data-src="assets/garden/conejo-frente-sentado.webp" alt="Aquí está el conejo">
+            <div class="place-info"><span class="place-name">La biblioteca secreta</span><span class="dests"><button type="button" data-view="section-poemario">Poemario</button></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hint" id="gardenHint"></div>
+        <div class="stops">
+          <button type="button" data-g="0"><span class="medalla medalla-hongos" aria-hidden="true"></span><b>Hongos</b></button>
+          <button type="button" data-g="1"><span class="medalla medalla-ajedrez" aria-hidden="true"></span><b>Ajedrez</b></button>
+          <button type="button" data-g="2"><span class="medalla medalla-relojes" aria-hidden="true"></span><b>Relojes</b></button>
+          <button type="button" id="mapBtn"><span class="medalla medalla-mapa" aria-hidden="true"></span><b>Mapa</b></button>
+        </div>
       </div>
     </section>
 
-    <section id="section-files" class="view section-view section-view--desktop">
-      <a href="#world" class="section-back" data-nav="world">&#8592; Back</a>
-
-      <div class="retro-desktop">
-        <button class="retro-icon" id="cdIcon" type="button">
-          <span class="retro-icon-glyph">&#128191;</span>
-          <span class="retro-icon-label">Haad Files</span>
-        </button>
-
-        <div class="retro-window" id="audioWindow" hidden>
-          <div class="retro-titlebar">
-            <span class="retro-titlebar-label"><span class="retro-titlebar-glyph">&#128191;</span> Haad Files</span>
-            <div class="retro-winbtns">
-              <button class="retro-winbtn" id="audioMinBtn" type="button" aria-label="Minimizar">&#8211;</button>
-              <button class="retro-winbtn" id="audioCloseBtn" type="button" aria-label="Cerrar">&#10005;</button>
-            </div>
-          </div>
-
-          <div class="retro-window-body">
-            <div class="audio-now-playing">
-              <button class="audio-playbtn" id="audioPlayBtn" type="button" aria-label="Reproducir">&#9654;</button>
-              <div class="audio-now-info">
-                <div class="audio-now-title" id="audioNowTitle">HAAD - Doble Intencion_v2.wav</div>
-                <div class="audio-waveform" id="audioWaveform" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <ul class="audio-filelist" id="audioFilelist">
-              <li class="audio-file is-playing" tabindex="0" data-title="HAAD - Doble Intencion_v2.wav" data-size="4.1 MB" data-sc="https://soundcloud.com/heyhaad-music/doble-intencion">
-                <span class="audio-file-name">HAAD - Doble Intencion_v2.wav</span>
-                <span class="audio-file-size">4.1 MB</span>
-              </li>
-              <li class="audio-file" tabindex="0" data-title="HAAD - Kitty Kitty_visualizer_final.mp3" data-size="3.4 MB" data-sc="https://soundcloud.com/heyhaad-music/kitty-kitty">
-                <span class="audio-file-name">HAAD - Kitty Kitty_visualizer_final.mp3</span>
-                <span class="audio-file-size">3.4 MB</span>
-              </li>
-              <li class="audio-file" tabindex="0" data-title="HAAD - 3D_master.wav" data-size="5.8 MB" data-sc="https://soundcloud.com/heyhaad-music/3d">
-                <span class="audio-file-name">HAAD - 3D_master.wav</span>
-                <span class="audio-file-size">5.8 MB</span>
-              </li>
-              <li class="audio-file" tabindex="0" data-title="HAAD - Pegalo_master_ok.wav" data-size="5.0 MB" data-sc="https://soundcloud.com/heyhaad-music/pegalo">
-                <span class="audio-file-name">HAAD - Pegalo_master_ok.wav</span>
-                <span class="audio-file-size">5.0 MB</span>
-              </li>
-              <li class="audio-file" tabindex="0" data-title="HAAD - Psicologia_demo.mp3" data-size="3.6 MB" data-sc="https://soundcloud.com/heyhaad-music/psicologia">
-                <span class="audio-file-name">HAAD - Psicologia_demo.mp3</span>
-                <span class="audio-file-size">3.6 MB</span>
-              </li>
-              <li class="audio-file" tabindex="0" data-title="HAAD - Special Edition_v3.wav" data-size="4.8 MB" data-sc="https://soundcloud.com/heyhaad-music/special-edition">
-                <span class="audio-file-name">HAAD - Special Edition_v3.wav</span>
-                <span class="audio-file-size">4.8 MB</span>
-              </li>
-              <li class="audio-file" tabindex="0" data-title="HAAD - Codigos_final(1).mp3" data-size="4.2 MB" data-sc="https://soundcloud.com/heyhaad-music/codigos">
-                <span class="audio-file-name">HAAD - Codigos_final(1).mp3</span>
-                <span class="audio-file-size">4.2 MB</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="retro-statusbar"><span id="audioFileCount">7 archivos</span></div>
+    <section id="section-files" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">En el hueco del &aacute;rbol</p><h1>Haad Files</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
+      <div class="pergamino musica">
+        <div class="audio-now-playing">
+          <button class="audio-playbtn" id="audioPlayBtn" type="button" aria-label="Reproducir">&#9654;</button>
+          <div class="audio-now-info"><div class="audio-now-title" id="audioNowTitle">Doble Intenci&oacute;n</div><div class="audio-waveform" id="audioWaveform" aria-hidden="true"></div></div>
         </div>
+        <ul class="audio-filelist" id="audioFilelist">
+          <li class="audio-file is-playing" tabindex="0" data-title="Doble Intenci&oacute;n" data-sc="https://soundcloud.com/heyhaad-music/doble-intencion"><span class="num">I</span><span class="audio-file-name">Doble Intenci&oacute;n</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+          <li class="audio-file" tabindex="0" data-title="Kitty Kitty" data-sc="https://soundcloud.com/heyhaad-music/kitty-kitty"><span class="num">II</span><span class="audio-file-name">Kitty Kitty</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+          <li class="audio-file" tabindex="0" data-title="3D" data-sc="https://soundcloud.com/heyhaad-music/3d"><span class="num">III</span><span class="audio-file-name">3D</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+          <li class="audio-file" tabindex="0" data-title="P&eacute;galo" data-sc="https://soundcloud.com/heyhaad-music/pegalo"><span class="num">IV</span><span class="audio-file-name">P&eacute;galo</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+          <li class="audio-file" tabindex="0" data-title="Psicolog&iacute;a" data-sc="https://soundcloud.com/heyhaad-music/psicologia"><span class="num">V</span><span class="audio-file-name">Psicolog&iacute;a</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+          <li class="audio-file" tabindex="0" data-title="Special Edition" data-sc="https://soundcloud.com/heyhaad-music/special-edition"><span class="num">VI</span><span class="audio-file-name">Special Edition</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+          <li class="audio-file" tabindex="0" data-title="C&oacute;digos" data-sc="https://soundcloud.com/heyhaad-music/codigos"><span class="num">VII</span><span class="audio-file-name">C&oacute;digos</span><span class="nota" aria-hidden="true">&#9834;</span></li>
+        </ul>
+        <!--sc-->
       </div>
-
-      <div class="retro-taskbar">
-        <span class="retro-taskbar-brand">HAAD</span>
-        <button class="retro-taskbar-item" id="audioTaskbarBtn" type="button" hidden>&#128191; Haad Files</button>
-        <span class="retro-clock" id="retroClock">00:00</span>
       </div>
-
       <iframe id="scPlayer" class="sc-hidden-player" title="HAAD SoundCloud player"
         data-sc-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/heyhaad-music/doble-intencion&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"
         frameborder="no" allow="autoplay"></iframe>
     </section>
 
-    <section id="section-live" class="view section-view section-view--center">
-      <a href="#world" class="section-back" data-nav="world">&#8592; Back</a>
-      <h1 class="section-title section-title--huge">Coming Soon</h1>
+    <section id="section-live" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">Cuando el reloj marque la hora</p><h1>Live</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
+      <p class="susurro">El conejo ya mir&oacute; su reloj&hellip;<br>muy pronto.</p>
+      </div>
     </section>
 
-    <section id="section-behind" class="view section-view section-view--collage">
-      <a href="#world" class="section-back" data-nav="world">&#8592; Back</a>
-      <h1 class="section-title">Behind The Art</h1>
+    <section id="section-behind" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">Detr&aacute;s del arbusto</p><h1>Behind The Art</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
       <div class="video-collage">
         <div class="video-tile has-video">
           <video controls preload="none" data-poster="assets/videos/behind-the-art/thumbs/vlog-1.jpg">
@@ -205,83 +180,33 @@
           <div class="video-caption">Vlog 5 &mdash; P&eacute;galo</div>
         </div>
       </div>
-    </section>
-
-    <section id="section-art" class="view section-view section-view--wall">
-      <a href="#world" class="section-back light" data-nav="world">&#8592; Back</a>
-      <div class="wall-board wall-board--sparse">
-        <div class="pinned pinned--photo" style="--x:28%; --y:36%; --mx:30%; --my:16%; --r:-6deg; --w:27%;"><div class="tape"></div><div class="photo-slot photo-slot--media"><video data-src="assets/pages/art/art-video-1.mp4" data-autoplay muted loop playsinline preload="none"></video></div></div>
-        <div class="pinned pinned--photo" style="--x:66%; --y:32%; --mx:72%; --my:16%; --r:5deg; --w:25%;"><div class="tape"></div><div class="photo-slot photo-slot--media"><video data-src="assets/pages/art/art-video-2.mp4" data-autoplay muted loop playsinline preload="none"></video></div></div>
-        <div class="pinned pinned--note" style="--x:47%; --y:62%; --my:38%; --r:-3deg; --w:34%;"><div class="tape"></div><div class="note-slot note-slot--poem">Una l&aacute;grima corre por mi cara, y mi pecho se siente vac&iacute;o, al parecer mi coraz&oacute;n est&aacute; roto, pero no es tu culpa, yo sola me lo romp&iacute; por pensar que podr&iacute;a existir una peque&ntilde;a posibilidad que me eligieras a m&iacute;, pero al final s&eacute; que no es as&iacute;.</div></div>
       </div>
     </section>
 
-    <section id="section-diary" class="view section-view section-view--diary">
-      <a href="#world" class="section-back light" data-nav="world">&#8592; Back</a>
+    <section id="section-art" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">Al otro lado del cuadro</p><h1>Art</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
+      <div class="galeria">
+        <figure class="marco"><video data-src="assets/pages/art/art-video-1.mp4" data-autoplay muted loop playsinline preload="none"></video></figure>
+        <blockquote class="pergamino poema">Una l&aacute;grima corre por mi cara, y mi pecho se siente vac&iacute;o, al parecer mi coraz&oacute;n est&aacute; roto, pero no es tu culpa, yo sola me lo romp&iacute; por pensar que podr&iacute;a existir una peque&ntilde;a posibilidad que me eligieras a m&iacute;, pero al final s&eacute; que no es as&iacute;.</blockquote>
+        <figure class="marco"><video data-src="assets/pages/art/art-video-2.mp4" data-autoplay muted loop playsinline preload="none"></video></figure>
+      </div>
+      </div>
+    </section>
 
+    <section id="section-diary" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">En la casita del hongo</p><h1>Diary</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
       <div class="diary" id="diaryPage">
-        <div class="win diary-titlebar">
-          <span>&#128441; DIARY.EXE — HAAD'S PERSONAL INTERNET</span>
-          <div class="diary-titlebar-right">
-            <label class="crt-toggle"><input type="checkbox" id="crtToggle"> crt filter</label>
-            <div class="player-dots"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-
-        <div class="diary-grid">
-
-          <aside class="diary-col diary-col--left">
-            <div class="win diary-brand">
-              <img data-src="assets/stickers/diary.webp" alt="" class="diary-brand-icon">
-              <div>
-                <div class="diary-brand-title">DIARY&#9733;</div>
-                <div class="diary-brand-sub">haad's personal internet</div>
-              </div>
-            </div>
-
-            <div class="win">
-              <div class="win-title">// menu</div>
-              <ul class="diary-menu">
-                <li class="active" data-target="panel-today">&#128193; today</li>
-                <li data-target="panel-references">&#128193; references</li>
-                <li data-target="panel-watched">&#128193; films</li>
-                <li data-target="panel-songs">&#128193; music</li>
-                <li data-target="panel-obsession">&#128193; obsessions</li>
-                <li data-target="panel-random">&#128193; random</li>
-              </ul>
-            </div>
-
-            <div class="win">
-              <div class="win-title">// now playing</div>
-              <div class="now-playing">
-                <img data-src="assets/pages/diary/polaroid.png" alt="" class="now-playing-thumb">
-                <div>
-                  <div class="now-playing-title">Special Edition</div>
-                  <div class="now-playing-sub">Haad</div>
-                </div>
-              </div>
-              <div class="now-playing-bar"><span style="width:64%"></span></div>
-              <div class="now-playing-time">2:18 / 3:24</div>
-              <div class="now-playing-controls"><span>&#9198;</span><span>&#9208;</span><span>&#9197;</span></div>
-            </div>
-
-            <div class="win">
-              <div class="win-title">// visitors</div>
-              <div class="visitors-count">0002476</div>
-              <div class="visitors-wave">▂▄▆▃▅▇▂▄▆▃▅▇▂</div>
-              <div class="visitors-note">thanks for being here &#9825;</div>
-            </div>
-
-            <div class="win">
-              <div class="win-title">// note.txt</div>
-              <div class="note-txt" id="diaryNote">No soy Hey Haad</div>
-            </div>
-          </aside>
-
-          <div class="diary-col diary-col--main">
-            <div class="win" id="panel-today">
-              <div class="win-title">// today's entry <span class="win-title-date" id="entryDate">MON SEP 15 2025 &middot; 08:47 PM</span></div>
-              <div class="diary-entry">
+        <ul class="diary-menu">
+          <li class="active" data-target="panel-today">Hoy</li><li data-target="panel-references">Referencias</li><li data-target="panel-watched">Pel&iacute;culas</li><li data-target="panel-songs">M&uacute;sica</li><li data-target="panel-obsession">Obsesi&oacute;n</li><li data-target="panel-random">Random</li>
+        </ul>
+        <div class="paginas">
+          <article class="pergamino hoja ancha" id="panel-today"><h2>La p&aacute;gina de hoy <small id="entryDate">MON SEP 15 2025 &middot; 08:47 PM</small></h2><div class="diary-entry">
                 <img data-src="assets/pages/diary/polaroid.jpg" alt="" class="diary-polaroid" id="entryPhoto">
                 <div id="entryText">
                   <p>Hoy fue un día pesado pero bonito. Entrené, escribí un poco, escuché ideas viejas y me di cuenta de cuánto he crecido.
@@ -291,94 +216,77 @@
                   <p>Mañana: café con el equipo de marketing, clase, y seguir con la canción nueva. <u>1% better</u>. Siempre.</p>
                 </div>
                 <p class="diary-sign" id="entrySign">— Haad &#9608;</p>
-              </div>
-            </div>
-
-            <div class="win" id="panel-references">
-              <div class="win-title">// references</div>
-              <div class="tile-grid" id="referencesGrid">
-                <img data-src="assets/pages/diary/ref-tattoo.jpg" alt="">
-                <img data-src="assets/pages/diary/ref-eye.jpg" alt="">
-                <img data-src="assets/pages/diary/ref-rabbit.jpg" alt="">
-                <img data-src="assets/pages/diary/ref-text.jpg" alt="">
-              </div>
-            </div>
-
-            <div class="win" id="panel-random">
-              <div class="win-title">// random</div>
-              <div class="tile-grid" id="randomGrid">
-                <img data-src="assets/pages/diary/rand-cat.jpg" alt="">
-                <img data-src="assets/pages/diary/rand-text.jpg" alt="">
-                <img data-src="assets/pages/diary/rand-city.jpg" alt="">
-                <img data-src="assets/pages/diary/rand-lips.jpg" alt="">
-              </div>
-            </div>
-          </div>
-
-          <aside class="diary-col diary-col--right">
-            <div class="win" id="panel-obsession">
-              <div class="win-title">// current obsession</div>
-              <div class="obsession">
+              </div></article>
+          <article class="pergamino hoja " id="panel-obsession"><h2>Mi obsesi&oacute;n</h2><div class="obsession">
                 <div class="obsession-title" id="obsessionName">Francesca Woodman</div>
                 <div class="obsession-role" id="obsessionRole">(Fot&oacute;grafa)</div>
                 <p class="obsession-desc" id="obsessionDesc">La fragilidad metaf&oacute;rica y escenarios.</p>
-              </div>
-            </div>
-
-            <div class="win" id="panel-watched">
-              <div class="win-title">// watched lately</div>
-              <div class="watched-grid" id="watchedGrid">
-                <div class="watched-tile"><span>Drive</span><small>2011</small></div>
-                <div class="watched-tile"><span>The Idol</span><small>2023</small></div>
-                <div class="watched-tile"><span>Lost Highway</span><small>1997</small></div>
-                <div class="watched-tile"><span>Babygirl</span><small>2024</small></div>
-              </div>
-            </div>
-
-            <div class="win" id="panel-songs">
-              <div class="win-title">// songs on repeat</div>
-              <ol class="songs-list" id="songsList">
+              </div></article>
+          <article class="pergamino hoja " id="panel-songs"><h2>En repetici&oacute;n</h2><ol class="songs-list" id="songsList">
                 <li>Haad &ndash; Special Edition <span>&#9825;</span></li>
                 <li>The Weeknd &ndash; What You Need <span>&#9825;</span></li>
                 <li>Daft Punk &ndash; Get Lucky <span>&#9825;</span></li>
                 <li>Feid &ndash; Que Vuelta Vox <span>&#9825;</span></li>
                 <li>Robin Thicke &ndash; Blurred Lines ft. T.I., Pharrell <span>&#9825;</span></li>
-              </ol>
-            </div>
-
-            <div class="win">
-              <div class="win-title">// quotes</div>
-              <div class="quotes" id="quotesBlock">
+              </ol></article>
+          <article class="pergamino hoja ancha" id="panel-references"><h2>Referencias</h2><div class="tile-grid" id="referencesGrid">
+                <img data-src="assets/pages/diary/ref-tattoo.jpg" alt="">
+                <img data-src="assets/pages/diary/ref-eye.jpg" alt="">
+                <img data-src="assets/pages/diary/ref-rabbit.jpg" alt="">
+                <img data-src="assets/pages/diary/ref-text.jpg" alt="">
+              </div></article>
+          <article class="pergamino hoja " id="panel-watched"><h2>Lo &uacute;ltimo que vi</h2><div class="watched-grid" id="watchedGrid">
+                <div class="watched-tile"><span>Drive</span><small>2011</small></div>
+                <div class="watched-tile"><span>The Idol</span><small>2023</small></div>
+                <div class="watched-tile"><span>Lost Highway</span><small>1997</small></div>
+                <div class="watched-tile"><span>Babygirl</span><small>2024</small></div>
+              </div></article>
+          <article class="pergamino hoja "><h2>Frases</h2><div class="quotes" id="quotesBlock">
                 <p>&#8220;A beautiful woman is a dangerous thing.&#8221;</p>
                 <p>&#8220;Art should comfort the disturbed and disturb the comfortable.&#8221;</p>
                 <p>&#8220;Same girl... different universe.&#8221;</p>
-              </div>
-            </div>
-          </aside>
-
+              </div></article>
+          <article class="pergamino hoja ancha" id="panel-random"><h2>Random</h2><div class="tile-grid" id="randomGrid">
+                <img data-src="assets/pages/diary/rand-cat.jpg" alt="">
+                <img data-src="assets/pages/diary/rand-text.jpg" alt="">
+                <img data-src="assets/pages/diary/rand-city.jpg" alt="">
+                <img data-src="assets/pages/diary/rand-lips.jpg" alt="">
+              </div></article>
+          <article class="pergamino hoja "><h2>Una nota</h2><div class="note-txt" id="diaryNote">No soy Hey Haad</div></article>
         </div>
-
-        <div class="diary-footer">
-          <span class="diary-start">&#9635; Start</span>
-          <span>HAAD'S DIARY</span>
-          <span>A MESS BUT A MASTERPIECE &#9825;</span>
-        </div>
+      </div>
       </div>
     </section>
 
-    <section id="section-who" class="view section-view section-view--image">
-      <a href="#world" class="section-back" data-nav="world">&#8592; Back</a>
-      <div class="image-viewer">
-        <img data-src="assets/pages/who-is-haad-file.jpg" alt="Who is Haad — dossier">
+    <section id="section-who" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">En la cueva de los espejos</p><h1>&iquest;Qui&eacute;n es Haad?</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
+      <div class="quien">
+        <figure class="espejo"><img data-src="assets/cuento/haad-retrato.jpg" alt="Retrato de Hey Haad"><figcaption>Hey Haad &middot; La Tentaci&oacute;n</figcaption></figure>
+        <div class="pergamino relato">
+          <p class="capital">Se reporta la presencia de una entidad no terrestre que lleg&oacute; a la Tierra el 03 de abril de 2001. Desde temprana edad mostr&oacute; habilidades anormales en la m&uacute;sica, la creatividad y la percepci&oacute;n emocional.</p>
+          <p>Su misi&oacute;n aparente es conectar con humanos a trav&eacute;s del arte, explorar la dualidad y documentar la experiencia humana desde una perspectiva externa. Opera bajo los alias Hey Haad y La Tentaci&oacute;n. Se cree que su m&uacute;sica es una forma de comunicaci&oacute;n interdimensional.</p>
+          <h2>Su misi&oacute;n</h2>
+          <ol class="mision"><li>Create.</li><li>Connect.</li><li>Transform.</li><li>Leave a trace.</li><li>Make people feel less alone.</li></ol>
+          <button class="sello" type="button" id="verExpediente" aria-expanded="false">Abrir el expediente secreto</button>
+        </div>
+      </div>
+      <img class="expediente" id="expediente" data-src="assets/pages/who-is-haad-file.jpg" alt="Who is Haad — expediente" hidden>
       </div>
     </section>
 
-    <section id="view-book" class="view section-view">
-      <a href="#home" class="section-back" data-nav="home">&#8592; Back</a>
-      <h1 class="section-title">Contacto</h1>
-      <div class="book-form">
-        <p class="section-copy" style="margin-bottom:0;">Para bookings e inquiries:</p>
+    <section id="view-book" class="view cuento">
+      <div class="mundo" aria-hidden="true"></div><div class="luciernagas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a href="#world" class="section-back" data-nav="world">&#8592; Volver al jard&iacute;n</a>
+      <div class="cuento-scroll">
+      <header class="cuento-head"><p class="kicker">El correo del jard&iacute;n</p><h1>Contacto</h1><div class="orn" aria-hidden="true">&#10087;</div></header>
+      <div class="pergamino carta">
+        <div class="lacre" aria-hidden="true">H</div>
+        <p>Para bookings e inquiries,<br>env&iacute;a tu carta a:</p>
         <a class="book-email" href="mailto:heyhaadbusiness@gmail.com">heyhaadbusiness@gmail.com</a>
+      </div>
       </div>
     </section>
 
@@ -387,6 +295,7 @@
   <div class="portal-flash" id="portalFlash"></div>
 
   <script src="js/diary-loader.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=16"></script>
+  <script src="js/garden.js?v=9"></script>
 </body>
 </html>

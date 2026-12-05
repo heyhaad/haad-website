@@ -1,9 +1,9 @@
 (() => {
   const views = document.querySelectorAll('.view');
   const navLinks = document.querySelectorAll('[data-nav]');
-  const grillzTrigger = document.getElementById('grillzTrigger');
+  const enterBtn = document.getElementById('enterBtn');
+  const entry = document.getElementById('entry');
   const portalFlash = document.getElementById('portalFlash');
-  const worldField = document.getElementById('worldField');
 
   function setActiveNav(viewId) {
     const group = viewId === 'book' ? 'book' : 'home';
@@ -45,9 +45,10 @@
     if (targetView) hydrate(targetView);
     if (targetId === 'section-diary' && window.loadDiary) window.loadDiary();
     if (targetId === 'section-files') initSoundCloud();
+    const lazy = targetView && targetView.querySelector('[data-lazy]');
+    if (lazy) { lazy.src = lazy.dataset.lazy; lazy.removeAttribute('data-lazy'); }
     syncAutoplayVideos();
     setActiveNav(viewId);
-    if (viewId === 'world') worldField.classList.add('enter');
     if (!silent) location.hash = viewId;
   }
 
@@ -65,68 +66,33 @@
     });
   });
 
-  // Sticker clicks -> section views
-  document.querySelectorAll('.sticker').forEach(btn => {
-    btn.addEventListener('click', () => showView(btn.dataset.view));
-  });
+  window.showView = showView;
 
-  // Grillz open transition: dissolve to open mouth, then dive forward/down into it, fading to black
+  // Entrada: el conejo sale saltando y pasamos al jardín
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-  // Resolves once every image in `root` has loaded, or after `timeout` ms on slow connections
-  function imagesReady(root, timeout) {
-    const pending = [...root.querySelectorAll('img')]
-      .filter(i => i.getAttribute('src') && !(i.complete && i.naturalWidth > 0));
-    if (!pending.length) return Promise.resolve();
-    const loaded = Promise.all(pending.map(i => new Promise(res => {
-      i.addEventListener('load', res, { once: true });
-      i.addEventListener('error', res, { once: true });
-    })));
-    return Promise.race([loaded, sleep(timeout)]);
-  }
-
   let entering = false;
 
   async function enterWorld() {
     if (entering) return;
     entering = true;
-
-    const DISSOLVE = 1000;
-    const FADE_IN = 1100;
-    const FADE_OUT = 600;
-    const homeView = document.getElementById('view-home');
-    const worldView = document.getElementById('view-world');
-
-    hydrate(homeView);
-    hydrate(worldView);
-    await imagesReady(homeView, 2500);
-
-    grillzTrigger.classList.add('opening');
-    await sleep(DISSOLVE);
-
-    grillzTrigger.classList.add('sinking');
+    hydrate(document.getElementById('view-world'));
+    const bunny = entry.querySelector('img'), looking = bunny.src;
+    bunny.src = 'assets/garden/conejo-espalda-salto.webp';   // se voltea y salta hacia el jardín
+    entry.classList.add('leaving');
+    await sleep(650);
     portalFlash.classList.add('grow');
-    const worldReady = imagesReady(worldView, 4000);
-    await sleep(FADE_IN);
-    await worldReady;
-
-    showView('world', { silent: false });
+    await sleep(900);
+    showView('world');
     portalFlash.classList.remove('grow');
     portalFlash.classList.add('shrink');
-    await sleep(FADE_OUT);
-
+    await sleep(600);
     portalFlash.classList.remove('shrink');
-    grillzTrigger.classList.remove('opening', 'sinking');
+    entry.classList.remove('leaving');
+    bunny.src = looking;
     entering = false;
   }
 
-  grillzTrigger.addEventListener('click', enterWorld);
-  grillzTrigger.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      enterWorld();
-    }
-  });
+  enterBtn.addEventListener('click', enterWorld);
 
   // Diary: CRT filter toggle
   const crtToggle = document.getElementById('crtToggle');
@@ -136,6 +102,15 @@
       diaryPage.classList.toggle('crt-on', crtToggle.checked);
     });
   }
+
+  // ¿Quién es Haad?: el expediente se abre debajo
+  const verExp = document.getElementById('verExpediente'), exp = document.getElementById('expediente');
+  if (verExp) verExp.addEventListener('click', () => {
+    exp.hidden = !exp.hidden;
+    verExp.setAttribute('aria-expanded', String(!exp.hidden));
+    verExp.textContent = exp.hidden ? 'Abrir el expediente secreto' : 'Cerrar el expediente';
+    if (!exp.hidden) exp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // Diary: menu jumps to the matching panel and highlights it
   document.querySelectorAll('.diary-menu li').forEach(item => {
@@ -152,21 +127,15 @@
     });
   });
 
-  // Haad Files: retro desktop audio window
-  const cdIcon = document.getElementById('cdIcon');
-  const audioWindow = document.getElementById('audioWindow');
-  const audioMinBtn = document.getElementById('audioMinBtn');
-  const audioCloseBtn = document.getElementById('audioCloseBtn');
-  const audioTaskbarBtn = document.getElementById('audioTaskbarBtn');
+  // Haad Files: la caja de música
   const audioPlayBtn = document.getElementById('audioPlayBtn');
   const audioNowTitle = document.getElementById('audioNowTitle');
   const audioWaveform = document.getElementById('audioWaveform');
   const audioFilelist = document.getElementById('audioFilelist');
-  const retroClock = document.getElementById('retroClock');
 
   const scIframe = document.getElementById('scPlayer');
 
-  if (cdIcon && audioWindow) {
+  if (audioPlayBtn && audioFilelist) {
     // Build fake waveform bars once
     for (let i = 0; i < 40; i++) {
       const bar = document.createElement('span');
@@ -222,29 +191,6 @@
       document.head.appendChild(api);
     };
 
-    function openAudioWindow() {
-      initSoundCloud();
-      audioWindow.hidden = false;
-      audioTaskbarBtn.hidden = false;
-    }
-    function closeAudioWindow() {
-      audioWindow.hidden = true;
-      audioTaskbarBtn.hidden = true;
-      if (scReady) scWidget.pause();
-      setPlayingUI(false);
-    }
-    function minimizeAudioWindow() {
-      audioWindow.hidden = true;
-    }
-    function toggleAudioWindow() {
-      audioWindow.hidden ? openAudioWindow() : minimizeAudioWindow();
-    }
-
-    cdIcon.addEventListener('click', openAudioWindow);
-    audioCloseBtn.addEventListener('click', closeAudioWindow);
-    audioMinBtn.addEventListener('click', minimizeAudioWindow);
-    audioTaskbarBtn.addEventListener('click', toggleAudioWindow);
-
     audioPlayBtn.addEventListener('click', () => {
       if (!scReady) return;
       isPlayingNow ? scWidget.pause() : scWidget.play();
@@ -255,39 +201,12 @@
     });
   }
 
-  if (retroClock) {
-    function updateClock() {
-      const now = new Date();
-      const h = String(now.getHours()).padStart(2, '0');
-      const m = String(now.getMinutes()).padStart(2, '0');
-      retroClock.textContent = h + ':' + m;
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
-  }
-
-  // As soon as the closed grillz are on screen, fetch what the next step needs (open grillz + world
-  // stickers); the remaining sections follow once the page is idle.
-  const warmNext = () => {
-    hydrate(document.getElementById('view-home'));
-    hydrate(document.getElementById('view-world'));
-  };
-  const grillzClosed = document.querySelector('.grillz-closed');
-  if (grillzClosed.complete) {
-    warmNext();
-  } else {
-    grillzClosed.addEventListener('load', warmNext, { once: true });
-    grillzClosed.addEventListener('error', warmNext, { once: true });
-  }
-  afterLoad(() => {
-    warmNext();
-    setTimeout(() => hydrate(), 2000);
-  });
+  // The remaining sections load once the page is idle.
+  afterLoad(() => { setTimeout(() => hydrate(), 2000); });
 
   // Hash-based routing on load / back-forward
   window.addEventListener('hashchange', () => showView(idFromHash(), { silent: true }));
 
   const initial = idFromHash();
-  if (initial === 'world') worldField.classList.add('enter');
   showView(initial, { silent: true });
 })();
