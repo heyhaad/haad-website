@@ -93,3 +93,14 @@
 /* mapa pintado: zonas sobre cada escenario */
 @media (min-aspect-ratio:1001/1000) { .place-hongos { left:9.5%; top:4%; width:37.5%; height:46%; } .place-relojes { left:52%; top:4%; width:37%; height:45%; } .place-ajedrez { left:9.5%; top:51%; width:38%; height:35%; } .place-biblioteca { left:52%; top:51%; width:37.5%; height:37%; } }
 @media (max-aspect-ratio:1/1) { .map-art { display:block; position:static; height:auto; aspect-ratio:16/9; object-fit:cover; flex:none; border-radius:14px; } }
+
+.pad { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.pad button { display:grid; place-items:center; touch-action:none; -webkit-tap-highlight-color:transparent; }
+.pad svg { width:17px; height:17px; fill:#f6e3ad; pointer-events:none; }
+
+/* celular: paisaje mas amplio, con el mismo escenario difuminado arriba y abajo */
+@media (max-width:760px) and (orientation:portrait) {
+  .garden::before { content:''; position:absolute; inset:-30px; background:var(--paisaje) center/cover; filter:blur(18px) brightness(.5); }
+  .scene > .bg { -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent); mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent); }
+  .spot .tag { font-size:31px; padding:12px 22px; }
+}

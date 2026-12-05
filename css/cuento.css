@@ -190,3 +190,9 @@
 @media (prefers-reduced-motion:reduce) { .view.active .mundo, .view.active .cuento-scroll > * { animation:none !important; } }
 
 .pergamino.carta { padding:62px 30px 40px; }
+
+/* celular: el boton de cerrar queda arriba del libro, sin taparlo */
+@media (max-width:760px) and (orientation:portrait) {
+  .libro-vuelo { top:calc(var(--nav-h) + 30px); }
+  .libro-cerrar { top:calc(var(--nav-h) - 16px); left:12px; font-size:.82rem; padding:7px 13px; }
+}

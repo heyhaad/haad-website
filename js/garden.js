@@ -88,6 +88,7 @@
     g = index; G = GARDENS[g];
     closeBook(); if (G.inner) prepareBook();
     bg.src = G.img;
+    root.style.setProperty('--paisaje', `url("${new URL(G.img, document.baseURI).href}")`);
     pos.t = startT; pos.dx = 0; goal = { ...pos }; dir = startT > 0.5 ? 'front' : 'back'; dive = null; cameFrom = null; hop = null; pending = null;
     spotsBox.textContent = '';
     G.spots.forEach(s => {
@@ -201,16 +202,18 @@
 
   // cámara: llena la pantalla, acerca el paisaje al avanzar y sigue al conejo en pantallas angostas
   let cam = { s: 1, z: 1, ox: 0, oy: 0, vx: 960, vy: 600 };
+  const phone = matchMedia('(max-width:760px) and (orientation:portrait)');
   function camera(x, dt) {
     const vw = root.clientWidth, vh = root.clientHeight;
-    const s = Math.max(vw / 1920, vh / 1080);
+    // en celular se ve mas paisaje (~la mitad del ancho) en lugar de llenar todo el alto
+    const s = phone.matches ? Math.max(vw / 960, vh * 0.6 / 1080) : Math.max(vw / 1920, vh / 1080);
     const [vx, vy] = G.path[G.path.length-1];
     const z = 1 + 0.14 * pos.t;
     const fx = vx + z * (x - vx), left = vx - z * vx, right = vx + z * (1920 - vx);
     const follow = vw / vh < 1.5;
     const want = clamp(follow ? vw/2 - fx * s : (vw - 1920 * s) / 2, vw - right * s, -left * s);
     const ox = Math.abs(cam.s - s) > 1e-6 || !dt ? want : lerp(cam.ox, want, Math.min(1, dt / 220));
-    const oy = (vh - 1080 * s) * 0.62;
+    const oy = (vh - 1080 * s) * (phone.matches ? 0.55 : 0.62);
     cam = { s, z, ox, oy, vx, vy };
     scene.style.transform = `translate(${ox}px,${oy}px) scale(${s}) translate(${vx}px,${vy}px) scale(${z}) translate(${-vx}px,${-vy}px)`;
     // en pantallas angostas, los escondites que quedan fuera se asoman por el borde
@@ -325,7 +328,17 @@
     if (e.key.startsWith('Arrow')) { e.preventDefault(); step(e.key, e.repeat); }
     else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('button,a'))) { const n = nearest(); if (n && !dive) enter(n); }
   });
-  document.querySelectorAll('.pad [data-k]').forEach(b => b.addEventListener('click', () => step(b.dataset.k, false)));
+  document.querySelectorAll('.pad [data-k]').forEach(b => {
+    let timer;
+    const stop = () => clearInterval(timer);
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault(); stop(); step(b.dataset.k, false);
+      timer = setInterval(() => step(b.dataset.k, true), 280);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => b.addEventListener(t, stop));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('click', e => { if (!e.detail) step(b.dataset.k, false); });   // teclado
+  });
   stops.forEach(b => b.addEventListener('click', () => travel(+b.dataset.g)));
   // mapa de cuento: toca un lugar para viajar, o un destino para que el conejo te lleve
   function openMap() {

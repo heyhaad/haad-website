@@ -54,6 +54,7 @@ nav button:disabled{opacity:.35;cursor:default}
 #flat{left:0}#L{left:-500px}#R{left:0}
 .slot{overflow:hidden}
 #flat[hidden],.slot[hidden],#book[hidden]{display:none}
+@media (max-width:760px) and (orientation:portrait){header{display:none}#stage{inset:4px 0 92px}}
 </style></head><body>
 <header>H A A D &nbsp; W O R L D</header>
 <main id="stage" aria-label="Libro interactivo Donde el amor se desviste"><div id="fit"><div id="persp"><div id="shift"><div id="book">
@@ -90,6 +91,8 @@ function render(){
   book.style.transform=open?'rotateX(0deg) rotateY(0deg)':`rotateX(${rx}deg) rotateY(${ry}deg)`;
   const w=!open?600:one?520:1050,s=Math.min(stage.clientWidth/w,stage.clientHeight/(open?730:790));
   $('#fit').style.transform=`scale(${s*zoom})`;
+  const solo=open&&zoom===1&&matchMedia('(max-width:760px) and (orientation:portrait)').matches;
+  stage.style.clipPath=solo?`inset(0 ${Math.max(0,(stage.clientWidth-500*s)/2)}px)`:'';
   $('#main').textContent=open?'Cerrar':'Abrir';
   $('#prev').disabled=!open;$('#next').disabled=k>=N;$('#idx').hidden=false;
   $('#hint').textContent=open?'Toca o desliza para pasar la página · pellizca para acercar':'Arrastra para girarlo · tócalo para abrirlo';
